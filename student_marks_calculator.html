@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Marks Calculator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+  .card { width: 100%; max-width: 460px; background: white; padding: 28px; border-radius: 18px; box-shadow: 0 12px 35px #0f172a18; }
+  h1 { margin: 0 0 8px; color: #1e293b; text-align: center; }
+  p { color: #64748b; text-align: center; margin: 0 0 22px; }
+  label { display: block; font-weight: bold; color: #334155; margin: 13px 0 6px; }
+  input { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 16px; }
+  button { width: 100%; border: 0; padding: 13px; margin-top: 20px; background: #2563eb; color: white; font-size: 16px; font-weight: bold; border-radius: 9px; cursor: pointer; }
+  button:hover { background: #1d4ed8; }
+  #result { display: none; margin-top: 20px; padding: 16px; border-radius: 10px; background: #eff6ff; color: #1e3a8a; line-height: 1.8; }
+  #error { color: #dc2626; margin-top: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>📚 Marks Calculator</h1>
+  <p>Enter marks out of 100 for five subjects.</p>
+  <form id="marksForm">
+    <label for="s1">Subject 1</label><input id="s1" type="number" min="0" max="100" required>
+    <label for="s2">Subject 2</label><input id="s2" type="number" min="0" max="100" required>
+    <label for="s3">Subject 3</label><input id="s3" type="number" min="0" max="100" required>
+    <label for="s4">Subject 4</label><input id="s4" type="number" min="0" max="100" required>
+    <label for="s5">Subject 5</label><input id="s5" type="number" min="0" max="100" required>
+    <button type="submit">Calculate Result</button>
+  </form>
+  <div id="error" role="alert"></div>
+  <div id="result" aria-live="polite"></div>
+</div>
+<script>
+document.getElementById("marksForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const marks = [1, 2, 3, 4, 5].map(n => Number(document.getElementById("s" + n).value));
+  const error = document.getElementById("error");
+  const result = document.getElementById("result");
+  if (marks.some(mark => mark < 0 || mark > 100 || !Number.isFinite(mark))) {
+    error.textContent = "Please enter marks between 0 and 100.";
+    result.style.display = "none";
+    return;
+  }
+  error.textContent = "";
+  const total = marks.reduce((sum, mark) => sum + mark, 0);
+  const average = total / 5;
+  let grade;
+  if (average >= 90) grade = "A+";
+  else if (average >= 80) grade = "A";
+  else if (average >= 70) grade = "B";
+  else if (average >= 60) grade = "C";
+  else if (average >= 35) grade = "D";
+  else grade = "Fail";
+  result.innerHTML = `<strong>Total:</strong> ${total} / 500<br><strong>Average:</strong> ${average.toFixed(2)}%<br><strong>Grade:</strong> ${grade}`;
+  result.style.display = "block";
+});
+</script>
+</body>
+</html>
